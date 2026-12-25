@@ -24,10 +24,11 @@ addEventListener('pageswap', freeze); addEventListener('pageshow', () => documen
 const top = document.querySelector('.top'), btn = top.querySelector('.open'), menu = top.querySelector('.menu'); root.classList.add('js');
 const got = new Set(), grab = u => { u = new URL(u, location.href).href.split('#')[0]; if (!got.has(u)) { got.add(u); fetch(u).catch(() => {}); } };      // 先抓好，點下去就換得過去
 for (const a of menu.querySelectorAll('a')) a.addEventListener('pointerenter', () => { grab(a.href); grab('page.css'); grab('js/page.js'); });
-function toggle(on, focus) { if (on === root.classList.contains('menu-on')) return; if (on) ['page.css', 'js/page.js', ...[...menu.querySelectorAll('a')].map(a => a.href)].forEach(grab); root.classList.toggle('menu-on', on); btn.setAttribute('aria-expanded', on); btn.textContent = on ? '關閉' : '選單'; if (focus) btn.focus({ preventScroll: true }); }
+let going; function toggle(on, focus) { if (on === root.classList.contains('menu-on')) return; root.classList.add('menu-go'); clearTimeout(going); going = setTimeout(() => root.classList.remove('menu-go'), 400);      // 只有按的時候才有動畫，手機轉向時不會閃一下
+  if (on) ['page.css', 'js/page.js', ...[...menu.querySelectorAll('a')].map(a => a.href)].forEach(grab); root.classList.toggle('menu-on', on); btn.setAttribute('aria-expanded', on); btn.textContent = on ? '關閉' : '選單'; if (focus) btn.focus({ preventScroll: true }); }
 btn.addEventListener('click', () => toggle(!root.classList.contains('menu-on'), true));
 addEventListener('keydown', e => { if (e.key === 'Escape') toggle(false, true); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.menu, .open')) toggle(false); });
 menu.addEventListener('focusout', e => { if (root.classList.contains('menu-on') && e.relatedTarget && !e.relatedTarget.closest('.menu, .open')) toggle(false); });
 addEventListener('scroll', () => { if (root.classList.contains('menu-on') && Math.abs(scrollY - at) > 60) toggle(false); }, { passive: true }); let at = 0; btn.addEventListener('click', () => { at = scrollY; });
-addEventListener('pageshow', e => { if (e.persisted) toggle(false); });
+addEventListener('pageshow', e => { if (e.persisted) toggle(false); }); matchMedia('(max-width: 820px)').addEventListener('change', () => toggle(false));

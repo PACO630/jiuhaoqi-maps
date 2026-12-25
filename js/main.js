@@ -181,8 +181,13 @@ async function start() {
   }
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1); try { history.replaceState(null, '', id === 'start' ? location.pathname : a.hash); } catch {} jump(id, true); });
   let lw = 0, lh = 0; const again = () => { if (stage.clientWidth === lw && Math.abs(stage.clientHeight - lh) < 1) return; const at = lw ? goal : 0; lw = stage.clientWidth; lh = stage.clientHeight; layout(); if (at) scrollTo({ top: at * unit, behavior: 'instant' }); };
+  // 直接開到某一站（index.html#mesh）：瀏覽器載入完會自己再捲去找這一段，位置不對，所以先把 # 收起來，騎到了再放回去。重新整理、按上一頁回來的，留在原本看到的地方
+  const url = u => { try { history.replaceState(null, '', u); } catch {} }, hash = location.hash.slice(1), aim = S[hash] && (performance.getEntriesByType('navigation')[0]?.type ?? 'navigate') === 'navigate' ? hash : ''; if (aim) url(location.pathname + location.search);
   await Promise.all([R.load(), document.fonts.load('700 20px Sign', '揪好騎').catch(() => {})]); again(); document.fonts.ready.then(layout);
-  if (location.hash && S[location.hash.slice(1)]) { jump(location.hash.slice(1)); P = goalNow(); begun = performance.now() - 9000; }
+  if (aim) {
+    const me = auto, put = () => { if (me === auto && Math.abs(goalNow() - S[aim].stop) > .01) jump(aim); }, off = () => setTimeout(() => { removeEventListener('scroll', put); if (!location.hash) url('#' + aim); }, 600);
+    jump(aim); P = goalNow(); begun = performance.now() - 9000; addEventListener('scroll', put); document.readyState === 'complete' ? off() : addEventListener('load', off);
+  }
   document.documentElement.classList.add('ride'); new IntersectionObserver(([e]) => exitSign.classList.toggle('in', e.isIntersecting), { threshold: .25 }).observe(exitSign);
   addEventListener('touchend', () => film[playing]?.play?.().catch(() => {}), { once: true });   // 低耗電模式不准自動播，碰過一次就可以
   prev = performance.now(); requestAnimationFrame(frame); I.load('media/roads.bin');
