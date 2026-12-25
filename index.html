@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>揪好騎 Maps｜機車車隊導航</title>
+<meta name="description" content="離線通話，隊友即時定位，全隊共享地圖，一人更改，全隊更新。">
+<meta name="theme-color" content="#BFE4F0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="揪好騎 Maps｜機車車隊導航">
+<meta property="og:description" content="離線通話，隊友即時定位，全隊共享地圖，一人更改，全隊更新。">
+<meta property="og:image" content="https://paco630.github.io/jiuhaoqi-maps/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://paco630.github.io/jiuhaoqi-maps/">
+<meta property="og:site_name" content="揪好騎 Maps">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://paco630.github.io/jiuhaoqi-maps/">
+<link rel="icon" href="media/icon.png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="fonts/sign.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('ride', 'js'); setTimeout(function () { if (!window.ride) document.documentElement.classList.remove('ride', 'js') }, 9000) }</script>
+<script nomodule>document.documentElement.classList.remove('ride', 'js')</script>
+<link rel="modulepreload" href="js/site.js">
+<link rel="modulepreload" href="js/road.js">
+<link rel="modulepreload" href="js/art.js">
+<link rel="modulepreload" href="js/island.js">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#start"><img src="media/icon.png" width="32" height="32" alt="">揪好騎 Maps</a>
+  <button class="open" type="button" aria-expanded="false" aria-controls="menu">選單</button>
+  <nav class="menu" id="menu" aria-label="選單">
+    <a href="guide.html">使用教學</a>
+    <a href="support.html">支援</a>
+    <a href="privacy.html">隱私權政策</a>
+    <a class="get" href="download.html">下載</a>
+  </nav>
+</header>
+
+<div class="edge" aria-hidden="true"></div>
+
+<main id="track">
+<div class="stage">
+  <canvas id="road" aria-hidden="true"></canvas>
+
+  <div class="signs">
+    <section class="sign green" id="start" aria-labelledby="t0">
+      <div class="face">
+        <h1 id="t0">揪好騎 Maps</h1>
+        <p>機車車隊導航</p>
+      </div>
+      <div class="under"><p><span class="store" data-get="在 App Store 下載">即將在 App Store 上架</span></p><p class="down">往下滑<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg></p></div>
+      <img class="shot" src="media/coast.webp" width="540" height="1172" loading="lazy" alt="海岸公路導航，地圖上看得到前後隊友">
+    </section>
+
+    <section class="sign green" id="mesh" aria-labelledby="t1">
+      <div class="face">
+        <h2 id="t1">離線網狀通話</h2>
+        <p><svg class="ban" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#fff"/><path d="M52 110h17v22H52zM78 90h17v42H78zM104 70h17v62h-17zM130 50h17v82h-17z" fill="#15201B"/><circle cx="100" cy="100" r="85" fill="none" stroke="#D8232A" stroke-width="22"/><path d="M41 41 159 159" stroke="#D8232A" stroke-width="22"/></svg>沒訊號也能講話，離太遠由隊友自動轉傳</p>
+      </div>
+      <img class="shot" src="media/call.webp" width="540" height="1172" loading="lazy" alt="沒有網路時用直連繼續通話，每個隊友有自己的音量">
+    </section>
+
+    <section class="sign led" id="friends" aria-labelledby="t2">
+      <div class="face">
+        <h2 id="t2">隊友即時位置</h2>
+        <p>每台車都在地圖上</p>
+        <ul class="live" aria-hidden="true"><li><b>阿哲</b><i id="n1">40</i>公尺</li><li><b>Mina</b><i id="n2">140</i>公尺</li></ul>
+      </div>
+      <img class="shot" src="media/coast.webp" width="540" height="1172" loading="lazy" alt="地圖上的隊友頭像和距離">
+    </section>
+
+    <section class="sign orange" id="closed" aria-labelledby="t3">
+      <div class="face">
+        <h2 id="t3">封路自動繞行</h2>
+        <p><svg class="shield" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 6Q50-4 90 6 104 48 50 98-4 48 10 6Z" fill="#0C4DA2" stroke="#fff" stroke-width="6"/><path d="M36 31c3-9 11-13 19-11 9 2 13 11 8 18-2 3-4 4-7 5 10 2 14 13 7 21-8 8-24 7-29-6l9-3c2 6 9 7 13 4 4-4 2-11-6-11h-4v-8h4c6 0 8-6 5-9-3-4-9-2-10 3Z" fill="#fff"/></svg>省道封閉，自動繞路</p>
+      </div>
+      <img class="shot" src="media/closed.webp" width="540" height="1171" loading="lazy" alt="行程頁顯示已避開台 3 線">
+    </section>
+
+    <section class="sign blue" id="bike" aria-labelledby="t4">
+      <div class="face">
+        <h2 id="t4">機車專用導航</h2>
+        <p>白牌、綠牌避開快速道路</p>
+        <div class="fork" aria-hidden="true">
+          <div><svg viewBox="0 0 60 60"><path d="M46 54V38L22 14" fill="none" stroke="#fff" stroke-width="9"/><path d="M8 0h28L8 28Z" fill="#fff"/></svg><span>快速道路</span><b class="yellow">ABC·123</b><b class="red">ABC·123</b></div>
+          <div><svg viewBox="0 0 60 60"><path d="M30 56V20" fill="none" stroke="#fff" stroke-width="9"/><path d="M30 0 50 25H10Z" fill="#fff"/></svg><span>平面道路</span><b>ABC·123</b><b class="lime">ABC·123</b></div>
+        </div>
+      </div>
+      <img class="shot" src="media/city.webp" width="540" height="1172" loading="lazy" alt="市區導航顯示機車兩段式左轉">
+    </section>
+
+    <section class="sign brown" id="trip" aria-labelledby="t5">
+      <div class="face">
+        <h2 id="t5">行程全隊同步</h2>
+        <p>一人更改，全隊更新</p>
+        <ol class="stops" aria-label="停靠點">
+          <li>都蘭糖廠<i>23</i></li>
+          <li class="new">三仙台<i>60</i></li>
+          <li>石梯坪<i>107</i></li>
+          <li>花蓮車站<i>175</i></li>
+        </ol>
+      </div>
+      <img class="shot" src="media/trip.webp" width="540" height="1171" loading="lazy" alt="第 2 天行程，台東到花蓮">
+    </section>
+
+    <section class="sign blue" id="more" aria-labelledby="t6">
+      <div class="face">
+        <h2 id="t6">服務區</h2>
+        <ul class="tiles">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36M6 34h36" stroke-width="5"/><circle cx="31" cy="14" r="7" class="f"/><circle cx="17" cy="34" r="7" class="f"/></svg>每人音量分開調</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" d="M24 45c9-13 14-19 14-27a14 14 0 1 0-28 0c0 8 5 14 14 27Z"/><path d="M7 7l34 34" stroke="#fff" stroke-width="9"/><path d="M7 7l34 34" stroke-width="4.500"/></svg>後座不用開定位</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M36 43V13H16" stroke-width="7"/><path class="f" d="M18 1v24L4 13Z"/></svg>兩段式左轉提醒</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="3" width="26" height="42" rx="6" stroke-width="4.500"/><rect class="f" x="17.500" y="9" width="13" height="5" rx="2.500"/><path d="M18 34h12" stroke-width="4"/></svg>鎖定畫面、動態島</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28a8 8 0 0 0 11.500.500l8-8A8 8 0 0 0 28 9l-3 3M28 20a8 8 0 0 0-11.500-.500l-8 8A8 8 0 0 0 20 39l3-3" stroke-width="5"/></svg>Google 地圖連結</li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f" fill-rule="evenodd" d="M5 5h16v16H5Zm5 5v6h6v-6ZM27 5h16v16H27Zm5 5v6h6v-6ZM5 27h16v16H5Zm5 5v6h6v-6ZM27 27h6v6h-6Zm10 0h6v6h-6Zm-5 5h6v6h-6Zm-5 5h6v6h-6Zm10 0h6v6h-6Z"/></svg>掃 QR Code 加入</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="bar" aria-hidden="true"></div>
+
+  <div class="sheet" aria-hidden="true"><canvas id="island"></canvas></div>
+
+  <div class="signs over">
+    <section class="sign paper" id="map" aria-labelledby="t7">
+      <div class="face">
+        <h2 id="t7">全台離線導航</h2>
+        <p>沒網路也能導航、找店家</p>
+      </div>
+      <img class="shot" src="media/night.webp" width="540" height="1172" loading="lazy" alt="沒有網路時在夜間山路導航">
+    </section>
+    <section class="sign paper" id="recap" aria-labelledby="t8">
+      <div class="face">
+        <h2 id="t8">旅程回顧影片</h2>
+        <p>可存圖片、影片</p>
+      </div>
+      <p class="sum"><span><b id="km">448</b>公里</span><span><b id="days">3</b>天</span></p>
+      <img class="shot" src="media/recap.webp" width="540" height="1172" loading="lazy" alt="整趟三天的路線和里程">
+    </section>
+  </div>
+
+  <div class="phone" aria-hidden="true"></div>
+</div>
+</main>
+
+<nav class="line" aria-label="功能">
+  <ol>
+    <li><a href="#mesh">離線網狀通話</a></li>
+    <li><a href="#friends">隊友即時位置</a></li>
+    <li><a href="#closed">封路自動繞行</a></li>
+    <li><a href="#bike">機車專用導航</a></li>
+    <li><a href="#trip">行程全隊同步</a></li>
+    <li><a href="#more">服務區</a></li>
+    <li><a href="#map">全台離線導航</a></li>
+    <li><a href="#recap">旅程回顧影片</a></li>
+  </ol>
+  <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 84 90 50 71 16 90Z" fill="#1F74F2" stroke="#fff" stroke-width="10" stroke-linejoin="round"/></svg>
+</nav>
+
+<footer class="end" id="get">
+  <div class="board">
+    <h2>揪好騎 Maps</h2>
+    <p><img src="media/icon.png" width="72" height="72" alt="" loading="lazy"><span class="store" data-get="在 App Store 下載">即將在 App Store 上架</span></p>
+    <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M8 162 122 48H62L34 16H188V170L156 142V82L42 196Z" fill="#fff"/></svg>
+  </div>
+  <div class="foot">
+    <p>騎車請勿操作手機，路線以現場標誌為準</p>
+    <p class="links"><a href="guide.html">使用教學</a><a href="download.html">下載</a><a href="support.html">支援</a><a href="privacy.html">隱私權政策</a></p>
+    <p class="data">地圖資料：<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 貢獻者</a>。店家與道路資料：Overture Maps Foundation、Foursquare Open Source Places、交通部觀光署、台灣中油、經濟部商業發展署、警察廣播電臺</p>
+  </div>
+</footer>
+</body>
+</html>
