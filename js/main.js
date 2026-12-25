@@ -180,6 +180,7 @@ async function start() {
     requestAnimationFrame(function go(n) { if (me !== auto) return; const k = clamp((n - t0) / ms), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2; scrollTo({ top: from + far * e, behavior: 'instant' }); if (k < 1) requestAnimationFrame(go); else if (o) { o.el.tabIndex = -1; o.el.focus({ preventScroll: true }); } });
   }
   document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); const id = a.hash.slice(1); try { history.replaceState(null, '', id === 'start' ? location.pathname : a.hash); } catch {} jump(id, true); });
+  addEventListener('hashchange', () => { const id = location.hash.slice(1); if (S[id]) jump(id, true); });      // 主頁已經開著，又點了別處連到某一站的連結
   let lw = 0, lh = 0; const again = () => { if (stage.clientWidth === lw && Math.abs(stage.clientHeight - lh) < 1) return; const at = lw ? goal : 0; lw = stage.clientWidth; lh = stage.clientHeight; layout(); if (at) scrollTo({ top: at * unit, behavior: 'instant' }); };
   // 直接開到某一站（index.html#mesh）：瀏覽器載入完會自己再捲去找這一段，位置不對，所以先把 # 收起來，騎到了再放回去。重新整理、按上一頁回來的，留在原本看到的地方
   const url = u => { try { history.replaceState(null, '', u); } catch {} }, hash = location.hash.slice(1), aim = S[hash] && (performance.getEntriesByType('navigation')[0]?.type ?? 'navigate') === 'navigate' ? hash : ''; if (aim) url(location.pathname + location.search);
