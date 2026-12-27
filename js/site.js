@@ -1,8 +1,4 @@
-// 每一頁共用：App Store 連結、選單、iPhone 狀態列的顏色
-
-/** App Store 連結。上架後貼在這裡，全站的「即將在 App Store 上架」就會變成下載按鈕 */
-export const STORE = '';
-if (STORE) document.querySelectorAll('.store').forEach(e => { const a = document.createElement('a'); a.className = 'store'; a.href = STORE; a.textContent = e.dataset.get; e.replaceWith(a); });
+// 每一頁共用：選單、iPhone 狀態列的顏色
 
 const root = document.documentElement, theme = document.querySelector('meta[name=theme-color]'), edge = document.querySelector('.edge');
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
